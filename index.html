@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;max-width:100%;overflow-x:hidden;overscroll-behavior:none}
 body{
   font-family:'Inter','SF Pro Display','Helvetica Neue',Arial,sans-serif;
   font-size:17px;line-height:1.6;color:#1D1D1F;background:#fff;
@@ -202,6 +202,133 @@ body.noir kbd{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)
 body.noir .story-key{color:rgba(255,255,255,.36)}
 @media(max-width:700px){.story-key{display:none}.story-box{min-height:66px}}
 
+/* ══════ MOBILE TYPOGRAPHY FIX (320–430px) ══════ */
+/* страховка: ничего не вылезает за экран */
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .in{word-break:normal;overflow-wrap:break-word}
+  .h1,.h2,.pname{word-break:normal;overflow-wrap:break-word}
+}
+/* заголовки на мобильных: clamp + аккуратный перенос строк */
+@media(max-width:700px){
+  .h1{font-size:clamp(34px,9vw,48px);line-height:1.15;letter-spacing:-.03em}
+  .h2{font-size:clamp(26px,7vw,36px);line-height:1.2;letter-spacing:-.02em}
+  .pname{font-size:clamp(30px,8vw,44px);line-height:1.15;letter-spacing:-.03em}
+  .h3{line-height:1.25}
+}
+/* текст: просторнее между строк, явные вертикальные отступы */
+@media(max-width:700px){
+  body{font-size:16px;line-height:1.65}
+  .eyebrow{margin-bottom:12px}
+  .story{margin:16px 0 18px}
+  .story-line{line-height:1.65}
+  .story-ctl{margin-top:16px}
+  .psub{margin-top:12px}
+  .spec-line{margin:16px 0 18px}
+  .spec-line div{padding:12px 0}
+  .spec-line .k{margin-top:6px}
+  .buyrow{row-gap:14px}
+  .stock{margin-top:12px}
+  .price{line-height:1.15}
+  .hstats{margin-top:20px;padding-top:16px}
+  .hstats .k{margin-top:6px}
+  .picks{gap:10px;margin-top:16px}
+  .pick{gap:8px}
+  .rev p{line-height:1.65;margin:12px 0 16px}
+  .svc-item b{font-size:13.5px}
+  .svc-item span{display:block;margin-top:4px;line-height:1.55}
+  .sumlines{gap:10px}
+  .sumlines div{padding:2px 0}
+  .contacts .k{margin-bottom:6px}
+  .form{gap:14px;margin-top:16px}
+  .frow{gap:12px}
+}
+/* межсекционные/межблочные вертикальные промежутки на мобильных */
+@media(max-width:700px){
+  .home{gap:24px}
+  .prod{gap:22px}
+  .care-head{margin-bottom:18px}
+  .cstats{margin-bottom:18px;gap:14px}
+  .cstat{padding-top:14px}
+  .cstat .k{margin-top:8px}
+  .care-grid{gap:12px}
+  .cmphead{margin-bottom:16px}
+  .ord{gap:22px}
+  .sum{padding:18px 16px}
+  .sumprod{padding-bottom:14px}
+  .promo{padding:14px 0}
+  .total{padding:14px 0 16px}
+  .contacts{margin-top:16px;gap:14px}
+  .flinks{margin-top:16px;padding-top:14px}
+  .copyr{margin-top:12px}
+}
+/* текст → кнопки: минимум 20px на мобильных */
+@media(max-width:700px){
+  .home-cta{margin-top:22px}
+  .story+.home-cta{margin-top:22px}
+  .buyrow{margin-top:6px}
+  .buyrow .btn{margin-top:14px}
+  .rail-acts{margin-top:12px}
+}
+/* кнопки на мобильных: высота ≥48px; в каталоге и корзине — полная ширина */
+@media(max-width:700px){
+  .btn{min-height:48px;height:48px;padding:0 22px;font-size:15px}
+  .btn-sm{min-height:48px;height:48px}
+  .btn-xs{min-height:44px;height:44px;font-size:12.5px}
+  .pick{width:100%}
+  .picks button.pick{min-height:96px}
+  .cartGo,.cart .btn-block{width:100%}
+  .buyrow .btn{width:100%}
+  .buyrow{flex-direction:column;align-items:stretch}
+  .buyrow .price{margin-bottom:2px}
+  .cmpfoot{display:grid;grid-template-columns:1fr 1fr}
+  .cmpfoot .btn{width:100%}
+  #sumAdd,#againBtn,#cartGo{width:100%}
+  .promo{flex-direction:row;flex-wrap:wrap}
+  .promo .btn-sm{width:100%;margin-top:8px}
+}
+/* шапка на мобильных: логотип, навигация и корзина не слипаются */
+@media(max-width:700px){
+  .head{gap:10px}
+  .brand{font-size:19px;gap:8px;flex:none}
+  .brand i{width:22px;height:22px}
+  .brand span{display:inline}
+  .hact{gap:6px}
+  .ib{width:44px;height:44px;flex:none}
+  .nav{gap:2px;padding:4px 2px}
+  .nav button{height:44px;padding:0 11px;font-size:12px}
+  .nav button .k{display:none}
+  .tick{top:calc(var(--head) - 1px)}
+}
+/* мобильные: непрозрачная подложка шапки вместо дорогого backdrop-filter */
+@media(max-width:700px){
+  .head{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+  body.noir .head{background:rgba(10,10,11,.92);border-bottom-color:rgba(255,255,255,.12)}
+  .rail{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.9)}
+  body.noir .rail{background:rgba(20,20,22,.92)}
+  .vname{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.85)}
+  body.noir .vname{background:rgba(255,255,255,.1)}
+  .cart{background:#fff}
+  body.noir .cart{background:#101012}
+}
+/* мобильные: тяжёлые фоновые пятна blur(90px) скрыты — нет лагов */
+@media(max-width:700px){
+  .amb{display:none}
+}
+/* мобильные: светлые фильтры пола/тени заменены на простые */
+@media(max-width:700px){
+  .dstage .floor{filter:blur(8px)}
+  .dstage .beam{opacity:.24}
+  .vp.main{filter:drop-shadow(0 18px 26px rgba(0,0,0,.22)) brightness(1)}
+}
+/* горизонтальная страховка: шапка/тост/корзина не создают скролл */
+@media(max-width:700px){
+  .cart{right:13px}
+  .vname{max-width:60%;overflow-wrap:break-word}
+  .deg{font-size:9px}
+  .hint{font-size:9px;max-width:92%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
 /* ══════ PRODUCT STAGE ══════ */
 .dstage{position:relative;display:grid;place-items:center;height:clamp(280px,58vh,620px);perspective:1700px;touch-action:none;user-select:none;cursor:none;width:100%}
 @media(pointer:coarse){.dstage{cursor:grab}.dstage.grabbing{cursor:grabbing}}
@@ -228,7 +355,7 @@ body.noir .dstage .grid{background-image:linear-gradient(rgba(255,255,255,.13) 1
 body.noir .dstage .crosshair span{background:rgba(255,255,255,.18)}
 .dstage .crosshair .h{left:8%;right:8%;top:50%;height:1px}
 .dstage .crosshair .v{top:8%;bottom:8%;left:50%;width:1px}
-.turn{position:relative;transform-style:preserve-3d;will-change:transform;display:grid;place-items:center;width:100%;height:100%}
+.turn{position:relative;transform-style:preserve-3d;display:grid;place-items:center;width:100%;height:100%}
 .dbox{position:relative;width:min(100%,400px);height:clamp(240px,48vh,540px);display:grid;place-items:center}
 .dbox.wide{width:min(100%,640px)}
 .dbox.sq{width:min(100%,470px)}
@@ -237,6 +364,8 @@ body.noir .dstage .crosshair span{background:rgba(255,255,255,.18)}
 .plate.live{opacity:1}
 .plate svg{width:100%;height:100%}
 .plate.mirror svg{transform:scaleX(-1)}
+/* will-change: transform только у активно вращающегося контейнера */
+.turn.spin{will-change:transform}
 .vp.main{filter:drop-shadow(0 30px 46px rgba(0,0,0,.28))}
 .vp.refl{top:99%;opacity:.15;transform:scaleY(-1);pointer-events:none;transition:opacity .35s var(--e);
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.62),transparent 42%);mask-image:linear-gradient(180deg,rgba(0,0,0,.62),transparent 42%)}
@@ -559,6 +688,21 @@ body.noir .kbd-hint{color:rgba(255,255,255,.34)}
   input[type=range]::-moz-range-thumb{width:22px;height:22px}
   .btn:active{transform:scale(.95)}
   .pick:active{transform:scale(.97)}
+  /* зоны клика ≥44×44: степы, точки-переключатели, тонкие разделители */
+  .pip{width:34px;height:22px;display:flex;align-items:center;background:transparent;position:relative}
+  .pip i{position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:rgba(0,0,0,.13)}
+  .pip:hover{transform:scaleY(1)}
+  .pip.on i{background:rgba(0,0,0,.2)}
+  .story-pips{gap:4px;align-items:center}
+  .seg button{min-height:44px;height:44px}
+  .sw{width:38px;height:38px}
+  .sw::after{inset:-5px}
+  .ract{min-height:44px;height:44px}
+  .rail-acts{gap:6px}
+  .sel{height:44px}
+  .crow .x{width:44px;height:44px;margin-right:-10px}
+  .brand{padding:6px 0}
+  .nav button{height:44px}
 }
 
 /* телефон: модель крупнее, отзыв виден, таблица компактнее */
@@ -1234,7 +1378,7 @@ var KEYS=SCENES.map(function(s){return s.k;});
 /* ═══════════ STATE ═══════════ */
 var FINSTATE={phone:P.phone.fin,audio:P.audio.fin,book:P.book.fin,watch:P.watch.fin};
 var ROT={};PK.forEach(function(k){ROT[k]={angle:0,tilt:0,vel:0,tvel:0,sector:0,last:0,snap:null};});
-var V={zoom:1,light:312,power:1.06,speed:0.16,auto:true,refl:true,grid:false,dust:true};
+var V={zoom:1,light:312,power:1.06,speed:0.16,auto:true,refl:!(narrow||!FINE),grid:false,dust:true};
 
 /* ═══════════ MARKUP ═══════════ */
 function storyHTML(k){
@@ -1459,23 +1603,29 @@ function mount(dev,force){
   $$('[data-angle][data-dev="'+dev+'"]').forEach(function(bt){bt.classList.toggle('on',parseInt(bt.getAttribute('data-angle'),10)===sec);});
 }
 function paintStage(){
-  $$('[data-stage]').forEach(function(st){
-    var dev=st.getAttribute('data-stage');
-    var rad=V.light*Math.PI/180,kx=Math.cos(rad)*26,ky=Math.sin(rad)*22;
-    var beam=$('.beam',st),halo=$('.halo',st),floor=$('.floor',st);
-    beam.style.transform='rotate('+V.light.toFixed(0)+'deg)';
-    beam.style.opacity=(0.24+V.power*0.3).toFixed(2);
-    halo.style.transform='translate3d('+kx.toFixed(1)+'%,'+ky.toFixed(1)+'%,0)';
-    halo.style.opacity=(0.36+V.power*0.44).toFixed(2);
-    floor.style.transform='translateX(calc(-50% + '+(-kx*.5).toFixed(1)+'px)) scaleX('+(0.84+V.zoom*.18).toFixed(2)+')';
-    floor.style.opacity=(0.44+V.power*.32).toFixed(2);
-    var main=$('.vp.main',st);
-    var blur=LOW?24:(38+V.power*10);
-    main.style.filter='drop-shadow('+(-kx*.32).toFixed(1)+'px '+(26+V.power*12).toFixed(0)+'px '+blur.toFixed(0)+'px rgba(0,0,0,'+(0.2+V.power*0.12).toFixed(2)+')) brightness('+V.power.toFixed(2)+') contrast('+(0.96+V.power*.07).toFixed(2)+')';
-    st.classList.toggle('grid',V.grid);
-    st.classList.toggle('norefl',!V.refl);
+  /* троттлинг: максимум одна перерисовка на кадр через rAF-флаг */
+  if(paintQ)return;paintQ=true;
+  requestAnimationFrame(function(){
+    paintQ=false;
+    $$('[data-stage]').forEach(function(st){
+      var dev=st.getAttribute('data-stage');
+      var rad=V.light*Math.PI/180,kx=Math.cos(rad)*26,ky=Math.sin(rad)*22;
+      var beam=$('.beam',st),halo=$('.halo',st),floor=$('.floor',st);
+      beam.style.transform='rotate('+V.light.toFixed(0)+'deg)';
+      beam.style.opacity=(0.24+V.power*0.3).toFixed(2);
+      halo.style.transform='translate3d('+kx.toFixed(1)+'%,'+ky.toFixed(1)+'%,0)';
+      halo.style.opacity=(0.36+V.power*0.44).toFixed(2);
+      floor.style.transform='translateX(calc(-50% + '+(-kx*.5).toFixed(1)+'px)) scaleX('+(0.84+V.zoom*.18).toFixed(2)+')';
+      floor.style.opacity=(0.44+V.power*.32).toFixed(2);
+      var main=$('.vp.main',st);
+      if(LOW){main.style.filter='drop-shadow(0 16px 22px rgba(0,0,0,.2))';}
+      else{var blur=38+V.power*10;
+        main.style.filter='drop-shadow('+(-kx*.32).toFixed(1)+'px '+(26+V.power*12).toFixed(0)+'px '+blur.toFixed(0)+'px rgba(0,0,0,'+(0.2+V.power*0.12).toFixed(2)+')) brightness('+V.power.toFixed(2)+') contrast('+(0.96+V.power*.07).toFixed(2)+')';}
+      st.classList.toggle('grid',V.grid);
+      st.classList.toggle('norefl',!V.refl);
+    });
+    var dc=$('#dust');if(dc)dc.style.opacity=V.dust?(document.body.classList.contains('noir')?'.7':'.5'):'0';
   });
-  var dc=$('#dust');if(dc)dc.style.opacity=V.dust?(document.body.classList.contains('noir')?'.7':'.5'):'0';
 }
 function syncControls(){
   $$('[data-range]').forEach(function(r){var k=r.getAttribute('data-range');r.value=V[k];});
@@ -1515,11 +1665,11 @@ $$('[data-stage]').forEach(function(st){
     var dx=e.clientX-lx,dy=e.clientY-ly,now=performance.now(),dt=Math.max(1,now-lt);
     r.angle+=dx*0.45;r.tilt=clamp(r.tilt-dy*0.2,-20,20);
     r.vel=(dx/dt)*16*0.45;r.tvel=(-dy/dt)*16*0.2;
-    lx=e.clientX;ly=e.clientY;lt=now;r.last=now;
+    lx=e.clientX;ly=e.clientY;lt=now;r.last=now;dirty=true;
   });
   function end(e){if(!drag)return;drag=false;st.classList.remove('grabbing');cursor.classList.remove('grab');r.last=performance.now();try{st.releasePointerCapture(e.pointerId);}catch(err){}}
   st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
-  st.addEventListener('wheel',function(e){e.preventDefault();V.zoom=clamp(V.zoom-e.deltaY*0.0012,0.8,1.45);r.last=performance.now();syncControls();paintStage();},{passive:false});
+  st.addEventListener('wheel',function(e){e.preventDefault();V.zoom=clamp(V.zoom-e.deltaY*0.0012,0.8,1.45);r.last=performance.now();dirty=true;syncControls();paintStage();},{passive:false});
   var pd=0,ps=1;
   st.addEventListener('touchstart',function(e){
     if(e.touches.length===2){
@@ -1528,7 +1678,7 @@ $$('[data-stage]').forEach(function(st){
       pd=Math.sqrt(dx*dx+dy*dy)||1;ps=V.zoom;
     }
   },{passive:true});
-  st.addEventListener('touchmove',function(e){if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;V.zoom=clamp(ps*Math.sqrt(dx*dx+dy*dy)/pd,0.8,1.45);r.last=performance.now();syncControls();paintStage();}},{passive:true});
+  st.addEventListener('touchmove',function(e){if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;V.zoom=clamp(ps*Math.sqrt(dx*dx+dy*dy)/pd,0.8,1.45);r.last=performance.now();dirty=true;syncControls();paintStage();}},{passive:true});
   if(FINE){
     st.addEventListener('pointerenter',function(){cursor.classList.add('show');});
     st.addEventListener('pointerleave',function(){cursor.classList.remove('show','grab');});
@@ -1670,7 +1820,7 @@ var dc=$('#dust'),dctx=dc.getContext('2d'),parts=[],dpr=Math.min(devicePixelRati
 function sizeDust(){
   dc.width=innerWidth*dpr;dc.height=innerHeight*dpr;dc.style.width=innerWidth+'px';dc.style.height=innerHeight+'px';
   dctx.setTransform(dpr,0,0,dpr,0,0);
-  var n=LOW?18:48;parts=[];
+  var n=LOW?10:48;parts=[];
   for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+.4,vx:(Math.random()-.5)*.14,vy:-(Math.random()*.16+.03),a:Math.random()*.4+.12,p:Math.random()*Math.PI*2});
 }
 sizeDust();
@@ -1685,7 +1835,7 @@ function drawDust(t){
     if(p.x<-8)p.x=innerWidth+8;if(p.x>innerWidth+8)p.x=-8;
     var al=p.a*(0.55+0.45*Math.sin(t*.001+p.p));
     dctx.beginPath();dctx.arc(p.x,p.y,p.r,0,6.2832);
-    dctx.fillStyle=dark?'rgba(214,222,244,'+al.toFixed(3)+')':'rgba(90,90,102,'+(al*.55).toFixed(3)+')';
+    dctx.fillStyle=dark?DUST_DARK+al.toFixed(3)+')':DUST_LITE+(al*.55).toFixed(3)+')';
     dctx.fill();
   }
 }
@@ -1695,15 +1845,27 @@ var mx=.5,my=.5,tmx=.5,tmy=.5,cx=-100,cy=-100,tcx=-100,tcy=-100,t0=performance.n
 if(FINE&&!RM){
   window.addEventListener('pointermove',function(e){
     if(e.pointerType==='touch')return;
-    tmx=e.clientX/innerWidth;tmy=e.clientY/innerHeight;tcx=e.clientX;tcy=e.clientY;
+    tmx=e.clientX/innerWidth;tmy=e.clientY/innerHeight;tcx=e.clientX;tcy=e.clientY;cursorMoved=true;
   },{passive:true});
 }
 var turns=$$('[data-turn]'),amb=$$('.amb i');
+/* кэш DOM для rAF-цикла: без closest()/querySelectorAll внутри кадра */
+var TURNSC=turns.map(function(h){var d=h.getAttribute('data-turn');var sc=h.closest('.scene');return{el:h,dev:d,scene:sc,isOn:function(){return this.scene.classList.contains('on');}};});
+var DEGCACHE={};PK.forEach(function(k){DEGCACHE[k]=$$('[data-deg="'+k+'"]');});
+/* флаги сна/троттлинга: цикл работает, но ничего не пересчитывает в покое */
+var cursorMoved=true,dirty=true,paintQ=false,paintQd=false;
+/* краски/строки пыли вычислены один раз, а не в каждом кадре */
+var DUST_DARK='rgba(214,222,244,',DUST_LITE='rgba(90,90,102,';
 function loop(now){
   var el=(now-t0)/1000;
+  /* спящий режим: инерция, снап, автовращение, курсор, пыль — всё учтено */
+  var r=ROT[activeDev()];
+  var sleeping=!cursorMoved&&!dirty&&r.snap===null&&r.vel===0&&r.tvel===0&&(!V.auto)&&(!V.dust||parts.length===0);
+  cursorMoved=false;
+  if(sleeping){requestAnimationFrame(loop);return;}
   mx=lerp(mx,tmx,.06);my=lerp(my,tmy,.06);
   if(FINE&&!RM){cx=lerp(cx,tcx,.22);cy=lerp(cy,tcy,.22);cursor.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';}
-  var dev=activeDev(),r=ROT[dev];
+  var dev=activeDev();
   if(!RM){
     if(r.snap!==null){
       r.angle=lerp(r.angle,r.snap,.15);r.tilt=lerp(r.tilt,0,.15);
@@ -1721,23 +1883,26 @@ function loop(now){
     var sec=sectorOf(dev);
     if(sec!==r.sector){r.sector=sec;mount(dev);flashSweep(dev);}
     var deg=Math.round(((r.angle%360)+360)%360);
-    $$('[data-deg="'+dev+'"]').forEach(function(e2){e2.textContent=deg+'°';});
-    turns.forEach(function(h){
-      var d=h.getAttribute('data-turn'),sc=h.closest('.scene');
-      if(!sc||!sc.classList.contains('on'))return;
-      var rr=ROT[d],res=((rr.angle%360)+360)%360-rr.sector*90;
+    var dgs=DEGCACHE[dev]||[];for(var di=0;di<dgs.length;di++)dgs[di].textContent=deg+'°';
+    TURNSC.forEach(function(o){
+      if(!o.isOn())return;
+      var rr=ROT[o.dev],res=((rr.angle%360)+360)%360-rr.sector*90;
       if(res>180)res-=360;if(res<-180)res+=360;
       var ry=clamp(res*.55,-26,26)+(narrow?0:(mx-.5)*6);
       var rx=clamp(rr.tilt+(narrow?0:-(my-.5)*4),-24,24);
       var b=narrow?0:Math.sin(el*.55)*4;
-      h.style.transform='translate3d(0,'+b.toFixed(2)+'px,0) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+V.zoom.toFixed(3)+')';
+      /* will-change только на активно вращающемся контейнере */
+      var spinning=rr.snap!==null||rr.vel!==0||rr.tvel!==0||(rr.dev===dev&&V.auto&&(now-rr.last)<=3200);
+      if(spinning)o.el.classList.add('spin');else o.el.classList.remove('spin');
+      o.el.style.transform='translate3d(0,'+b.toFixed(2)+'px,0) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) scale('+V.zoom.toFixed(3)+')';
     });
     amb.forEach(function(a,i){var s=1+Math.sin(el*.13+i)*.05;a.style.transform='translate3d('+(Math.sin(el*.09+i*2)*30).toFixed(1)+'px,'+(Math.cos(el*.07+i)*24).toFixed(1)+'px,0) scale('+s.toFixed(3)+')';});
     drawDust(now);
   }else{
     var s2=sectorOf(dev);if(s2!==r.sector){r.sector=s2;mount(dev,true);}
-    turns.forEach(function(h){var sc=h.closest('.scene');if(!sc||!sc.classList.contains('on'))return;h.style.transform='scale('+V.zoom+')';});
+    TURNSC.forEach(function(o){if(!o.isOn())return;o.el.style.transform='scale('+V.zoom+')';});
   }
+  dirty=false;
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
